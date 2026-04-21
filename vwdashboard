@@ -1,0 +1,215 @@
+export default function DailyDealershipDashboard() {
+  const sections = [
+    {
+      title: "Customer Experience / Sales Dashboard",
+      subtitle: "Daily review items pulled from your screenshots",
+      items: [
+        "Record Satisfaction Score",
+        "Review Nation / Region / Area comparison",
+        "Check Top 5 Areas to Improve",
+        "Review consultant ranker and impact",
+        "Check open / escalated / expired tasks",
+        "Review performance trend vs prior months",
+      ],
+    },
+    {
+      title: "After Sales Bonus / Accessories",
+      subtitle: "Track APB bonus performance daily",
+      items: [
+        "Record current MDO PNVW $",
+        "Check APB Bonus Matrix tier",
+        "Review Accessories Bonus Simulation",
+        "Note target needed to reach next payout tier",
+      ],
+    },
+    {
+      title: "myVW Enrollment Status",
+      subtitle: "Enrollment performance and follow-up",
+      items: [
+        "Record YTD enrollment %",
+        "Record QTD enrollment %",
+        "Compare against national average",
+        "Check sold / enrolled / drive-off counts",
+        "Follow up on pending / abandoned enrollments",
+      ],
+    },
+    {
+      title: "Inventory Pipeline",
+      subtitle: "Carline, colors, and inbound pipeline watch",
+      items: [
+        "Review carline pipeline",
+        "Check key color availability",
+        "Record factory count",
+        "Record in-transit from factory count",
+        "Record port count",
+        "Record in-transit to dealer count",
+        "Record dealer stock count",
+        "Record total pipeline",
+        "Record order waitlist",
+      ],
+    },
+    {
+      title: "User Activity Performance (3x Daily)",
+      subtitle: "Outbound behavior and CRM accountability — check morning, midday, and close.",
+      items: [
+        "Review calls by salesperson",
+        "Check morning / midday / final pace",
+        "Review emails by salesperson",
+        "Review texts by salesperson",
+        "Review appointments created",
+        "Review appointments shown",
+        "Review total visits",
+        "Review sold count",
+      ],
+    },
+    {
+      title: "User Stats by Sales Source",
+      subtitle: "Lead handling and closing review",
+      items: [
+        "Record total new leads",
+        "Check new appointment set %",
+        "Check new appointment show %",
+        "Review new sold and closing %",
+        "Review used leads",
+        "Check used appointment set %",
+        "Check used appointment show %",
+        "Review used sold and closing %",
+        "Record total leads",
+        "Record bad leads",
+        "Review appointment confirmed totals",
+        "Review sold total / total closing %",
+      ],
+    },
+  ];
+
+  const priorities = [
+    { label: "Must Check by 10 AM", items: ["Satisfaction score", "myVW enrollment", "User activity", "Lead stats"] },
+    { label: "Midday Follow-Up", items: ["Pending enrollments", "Open tasks", "Appointment gaps", "Consultant coaching notes"] },
+    { label: "End-of-Day Closeout", items: ["Pipeline movement", "Accessories/APB bonus", "Closing % updates", "Tomorrow action list"] },
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-100 p-6 text-slate-900">
+      <div className="mx-auto max-w-7xl space-y-6">
+        <header className="rounded-3xl bg-gradient-to-r from-slate-900 to-blue-900 p-8 text-white shadow-xl">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-sm uppercase tracking-[0.25em] text-blue-200">King Volkswagen</p>
+              <h1 className="mt-2 text-4xl font-bold tracking-tight">Daily Performance Reminder Dashboard</h1>
+              <p className="mt-3 max-w-3xl text-sm text-slate-200 md:text-base">
+                One place to review the most important dealership metrics every day, stay accountable,
+                and make sure nothing slips through the cracks.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-3 rounded-2xl bg-white/10 p-4 backdrop-blur md:min-w-[340px]">
+              <StatCard label="Daily Focus" value="Execution" />
+              <StatCard label="Cadence" value="AM / Midday / PM" />
+              <StatCard label="Goal" value="Track + Coach" />
+              <StatCard label="Use" value="Every Day" />
+            </div>
+          </div>
+        </header>
+
+        <section className="grid gap-4 lg:grid-cols-3">
+          {priorities.map((block) => (
+            <div key={block.label} className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+              <h2 className="text-lg font-semibold">{block.label}</h2>
+              <div className="mt-4 space-y-3">
+                {block.items.map((item) => (
+                  <label key={item} className="flex items-center gap-3 rounded-2xl border border-slate-200 p-3 text-sm">
+                    <input type="checkbox" className="h-4 w-4 rounded" />
+                    <span>{item}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
+          <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h2 className="text-2xl font-semibold">Daily Checklist Sections</h2>
+                <p className="mt-1 text-sm text-slate-500">Built around the exact categories shown in your screenshots.</p>
+              </div>
+              <button className="rounded-2xl bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-sm">
+                Start Day
+              </button>
+            </div>
+
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {sections.map((section) => (
+                <div key={section.title} className="rounded-3xl border border-slate-200 bg-slate-50 p-5">
+                  <div className="mb-4">
+                    <h3 className="text-lg font-semibold leading-tight">{section.title}</h3>
+                    <p className="mt-1 text-sm text-slate-500">{section.subtitle}</p>
+                  </div>
+                  <div className="space-y-2">
+                    {section.items.map((item) => (
+                      <label key={item} className="flex items-start gap-3 rounded-2xl bg-white p-3 text-sm shadow-sm ring-1 ring-slate-100">
+                        <input type="checkbox" className="mt-1 h-4 w-4 rounded" />
+                        <span>{item}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+              <h2 className="text-xl font-semibold">Today’s Notes</h2>
+              <textarea
+                className="mt-4 h-48 w-full rounded-2xl border border-slate-200 p-4 text-sm outline-none ring-0"
+                placeholder="Examples: coach consultants on follow-up after sale, call pending myVW enrollments, push accessories target to next APB tier..."
+              />
+            </div>
+
+            <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+              <h2 className="text-xl font-semibold">Numbers to Enter Daily</h2>
+              <div className="mt-4 space-y-3">
+                {[
+                  "Satisfaction Score",
+                  "MDO PNVW $",
+                  "QTD myVW Enrollment %",
+                  "Dealer Stock",
+                  "Total New Leads",
+                  "Total Closing %",
+                ].map((field) => (
+                  <div key={field}>
+                    <label className="mb-2 block text-sm font-medium text-slate-700">{field}</label>
+                    <input
+                      className="w-full rounded-2xl border border-slate-200 px-4 py-3 text-sm"
+                      placeholder={`Enter ${field.toLowerCase()}`}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-3xl bg-slate-900 p-6 text-white shadow-xl">
+              <h2 className="text-xl font-semibold">Three Times Per Day Standard</h2>
+              <p className="mt-3 text-sm leading-6 text-slate-200">
+                Review this activity report morning, midday, and before close. Identify who is light on calls, texts, emails, and appointments, then coach in real time.
+              </p>
+              <div className="mt-5 rounded-2xl bg-white/10 p-4 text-sm text-slate-100">
+                Focus on what moved today: traffic, appointment activity, enrollment follow-up, customer experience, and bonus opportunities.
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function StatCard({ label, value }) {
+  return (
+    <div className="rounded-2xl bg-white/10 p-3">
+      <div className="text-xs uppercase tracking-wide text-blue-100">{label}</div>
+      <div className="mt-1 text-sm font-semibold text-white">{value}</div>
+    </div>
+  );
+}
